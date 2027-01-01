@@ -3,29 +3,37 @@
 :root {
   --background: #F8FAFC;
   --surface: #FFFFFF;
+  --surface-subtle: #F1F5F9;
   --primary: #26096C;
   --primary-dark: #1A064D;
   --accent: #F95B19;
   --accent-soft: #FFF2EC;
   --text-heading: #1E1B4B;
   --text-body: #475569;
+  --border: #E2E8F0;
   --success: #10B981;
   --warning: #F59E0B;
   --danger: #EF4444;
+  --shadow-card: 0 1px 2px rgb(30 27 75 / 0.04), 0 10px 28px -16px rgb(30 27 75 / 0.14);
+  --shadow-nav: 0 10px 32px -12px rgb(30 27 75 / 0.18), 0 0 0 1px rgb(30 27 75 / 0.06);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
   --color-primary: var(--primary);
   --color-primary-dark: var(--primary-dark);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-heading: var(--text-heading);
   --color-body: var(--text-body);
+  --color-border: var(--border);
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-danger: var(--danger);
+  --shadow-card: var(--shadow-card);
+  --shadow-nav: var(--shadow-nav);
   --font-sans: var(--font-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
