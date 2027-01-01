@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CheckCircle2, Loader2, MessageSquareText, Sparkles, X } from "lucide-react";
 import type { Menu } from "@/lib/types";
 import { DEMO_TANGGAL_SABTU } from "@/lib/seed-data";
@@ -39,6 +39,15 @@ export function OrderIntakeModal({
     margin_persen_baru?: number;
     stok_kritis_count?: number;
   } | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") onClose();
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open, onClose]);
 
   if (!open) return null;
 
@@ -118,13 +127,18 @@ export function OrderIntakeModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="intake-modal-title"
+    >
       <div className="w-full max-w-xl rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col">
         <div className="flex items-center justify-between bg-[#26096C] px-5 py-4 text-white">
           <div className="flex items-center gap-2.5">
-            <MessageSquareText className="h-5 w-5 text-[#F95B19]" />
+            <MessageSquareText className="h-5 w-5 text-[#F95B19]" aria-hidden="true" />
             <div>
-              <h2 className="text-base font-bold text-white">
+              <h2 id="intake-modal-title" className="text-base font-bold text-white">
                 Input Pesanan dari Chat
               </h2>
               <p className="text-xs text-indigo-200">
@@ -136,18 +150,22 @@ export function OrderIntakeModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-indigo-100 hover:bg-[#1A064D]"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-indigo-100 hover:bg-[#1A064D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
-            <X className="h-5 w-5" />
+            <X className="h-5 w-5" aria-hidden="true" />
+            <span className="sr-only">Tutup modal input pesanan</span>
           </button>
         </div>
 
         <div className="overflow-y-auto p-5 space-y-4">
-          {error && (
-            <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-[#EF4444]">
+          {error ? (
+            <div
+              role="alert"
+              className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-[#EF4444]"
+            >
               {error}
             </div>
-          )}
+          ) : null}
 
           {!manualMode && (
             <div className="space-y-2.5">

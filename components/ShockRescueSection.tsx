@@ -315,8 +315,10 @@ export function ShockRescueSection({
         </div>
       </section>
 
-      {statusMessage && (
+      {statusMessage ? (
         <div
+          role={statusMessage.type === "error" ? "alert" : "status"}
+          aria-live="polite"
           className={`rounded-xl border px-4 py-3.5 text-sm font-medium flex items-center justify-between gap-3 ${
             statusMessage.type === "success"
               ? "border-emerald-200 bg-emerald-50 text-[#10B981]"
@@ -329,12 +331,12 @@ export function ShockRescueSection({
           <button
             type="button"
             onClick={onOpenTrace}
-            className="shrink-0 text-xs font-bold underline"
+            className="shrink-0 min-h-9 px-2 text-xs font-bold underline focus-visible:outline-2 focus-visible:outline-[#26096C]"
           >
             Lihat Jejak Agen
           </button>
         </div>
-      )}
+      ) : null}
 
       {/* Pusat Persetujuan (Gerbang 2 & Gerbang 3) */}
       {shockResult && (

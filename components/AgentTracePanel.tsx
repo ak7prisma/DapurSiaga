@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { Activity, CheckCircle2, Clock, ShieldAlert, X, XCircle } from "lucide-react";
 import type { AgentLog } from "@/lib/types";
 
@@ -10,33 +11,49 @@ interface AgentTracePanelProps {
 }
 
 export function AgentTracePanel({ open, onClose, logs }: AgentTracePanelProps) {
+  useEffect(() => {
+    if (!open) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") onClose();
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open, onClose]);
+
   if (!open) return null;
 
   const sortedLogs = [...logs].reverse();
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-[1px]">
+    <div
+      className="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-[1px]"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="trace-panel-title"
+    >
       <aside
         aria-label="Panel Jejak Agen"
         className="flex h-full w-full max-w-lg flex-col bg-white shadow-2xl border-l border-slate-200"
       >
         <div className="flex items-center justify-between bg-[#26096C] px-5 py-4 text-white">
           <div className="flex items-center gap-2.5">
-            <Activity className="h-5 w-5 text-[#F95B19]" />
+            <Activity className="h-5 w-5 text-[#F95B19]" aria-hidden="true" />
             <div>
-              <h2 className="text-base font-bold text-white">Panel Jejak Agen</h2>
+              <h2 id="trace-panel-title" className="text-base font-bold text-white">
+                Panel Jejak Agen
+              </h2>
               <p className="text-xs text-indigo-200">
-                Audit real-time pemanggilan 9 tool deterministik & AI
+                Audit real-time pemanggilan 9 tool deterministik &amp; AI
               </p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Tutup Panel Jejak Agen"
-            className="rounded-lg p-1.5 text-indigo-100 hover:bg-[#1A064D] hover:text-white transition-colors"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-indigo-100 hover:bg-[#1A064D] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-colors"
           >
-            <X className="h-5 w-5" />
+            <X className="h-5 w-5" aria-hidden="true" />
+            <span className="sr-only">Tutup Panel Jejak Agen</span>
           </button>
         </div>
 
