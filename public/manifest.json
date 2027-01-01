@@ -1,0 +1,24 @@
+{
+  "name": "DapurSiaga — Agen Penyelamat Pesanan Katering",
+  "short_name": "DapurSiaga",
+  "description": "Sistem agen AI berbasis function calling untuk perencanaan biaya, jadwal masak, daftar belanja, dan penyelamatan margin pesanan katering.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#26096C",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
